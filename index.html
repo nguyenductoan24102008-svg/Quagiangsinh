@@ -149,15 +149,16 @@ const clk=new THREE.Clock();(function anim(){requestAnimationFrame(anim);const t
 
 
 
-<button id="xmasMusicBtn" style="position:fixed;top:15px;right:15px;z-index:999999;background:linear-gradient(135deg,#b91c1c,#15803d);color:#fff;border:2px solid #fde047;border-radius:25px;padding:8px 15px;font-size:14px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.5);">🎄 Bật nhạc Noel</button>
+
+
+
+<button id="xmasMusicBtn" title="Bật/Tắt nhạc" style="position:fixed;bottom:18px;right:18px;z-index:999999;width:42px;height:42px;border-radius:50%;background:rgba(185,28,28,0.85);color:#fff;border:2px solid #fde047;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.4);">🎵</button>
 <script>
 (function(){
-  let ctx = null, isPlaying = false, timer = null;
+  let ctx = null, isPlaying = false, timer = null, userMuted = false;
   const btn = document.getElementById("xmasMusicBtn");
   
-  // [Giai điệu chính (Hz), Hợp âm trầm (Hz), Trường độ (giây)]
   const song = [
-    // Jingle Bells - Điệp khúc
     [659.25, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.5],
     [659.25, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.5],
     [659.25, 261.63, 0.25], [783.99, 0, 0.25], [523.25, 196.00, 0.38], [587.33, 0, 0.12], [659.25, 261.63, 1.0],
@@ -170,8 +171,6 @@ const clk=new THREE.Clock();(function anim(){requestAnimationFrame(anim);const t
     [698.46, 349.23, 0.25], [698.46, 0, 0.25], [698.46, 261.63, 0.38], [698.46, 0, 0.12],
     [698.46, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.25], [659.25, 0, 0.25],
     [783.99, 196.00, 0.25], [783.99, 0, 0.25], [698.46, 246.94, 0.25], [587.33, 0, 0.25], [523.25, 261.63, 1.1],
-
-    // We Wish You a Merry Christmas
     [392.00, 196.00, 0.3],
     [523.25, 261.63, 0.3], [523.25, 0, 0.15], [587.33, 0, 0.15], [523.25, 0, 0.15], [493.88, 0, 0.15],
     [440.00, 220.00, 0.3], [440.00, 0, 0.3], [440.00, 174.61, 0.3],
@@ -186,17 +185,13 @@ const clk=new THREE.Clock();(function anim(){requestAnimationFrame(anim);const t
     if (!freq) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    // Bè chính dùng sóng sine + harmonic nhẹ tạo tiếng chuông hộp nhạc trong trẻo
     osc.type = isBass ? "triangle" : "sine";
     osc.frequency.setValueAtTime(freq, startTime);
-    
     const vol = isBass ? 0.14 : 0.28;
-    const release = isBass ? dur * 1.4 : dur * 1.8; // Ngân vang như hộp nhạc
-    
+    const release = isBass ? dur * 1.4 : dur * 1.8;
     gain.gain.setValueAtTime(0.001, startTime);
     gain.gain.linearRampToValueAtTime(vol, startTime + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0008, startTime + release);
-    
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(startTime);
@@ -214,31 +209,49 @@ const clk=new THREE.Clock();(function anim(){requestAnimationFrame(anim);const t
     timer = setTimeout(loopMelody, (t - ctx.currentTime) * 1000 + 500);
   }
 
-  function startAudio() {
+  function tryAutoStart() {
+    if (userMuted) return;
     if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       ctx = new AudioCtx();
     }
-    if (ctx.state === "suspended") ctx.resume();
-    if (!isPlaying) {
+    if (ctx.state === "suspended") {
+      ctx.resume().then(() => {
+        if (!isPlaying && !userMuted) {
+          isPlaying = true;
+          btn.innerText = "🎵";
+          loopMelody();
+        }
+      }).catch(() => {});
+    } else if (!isPlaying) {
       isPlaying = true;
-      btn.innerText = "🎶 Đang phát Noel";
+      btn.innerText = "🎵";
       loopMelody();
     }
   }
 
+  // Tự động thử phát ngay khi tải trang
+  window.addEventListener("load", tryAutoStart);
+  tryAutoStart();
+
+  // Mở khóa ngay khi người dùng chạm hoặc vuốt bất kỳ đâu trên màn hình
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
+    document.addEventListener(ev, tryAutoStart, {passive: true});
+  });
+
   btn.addEventListener("click", function(e) {
     e.stopPropagation();
     if (isPlaying) {
+      userMuted = true;
       isPlaying = false;
       clearTimeout(timer);
-      btn.innerText = "🎄 Bật nhạc Noel";
+      btn.innerText = "🔇";
     } else {
-      startAudio();
+      userMuted = false;
+      tryAutoStart();
     }
   });
-  ["click", "touchstart"].forEach(ev => document.addEventListener(ev, startAudio, {once: true}));
 })();
 </script>
 
