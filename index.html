@@ -262,11 +262,12 @@ function mkSleigh(){
   });
 
   const reinMat = new THREE.MeshBasicMaterial({color:0xffd700});
-  [-0.34, 0.34].forEach(zPos => {
+  [-0.14, 0.14].forEach(zPos => {
     const reinCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.32, 0.60, zPos * 0.72),
-      new THREE.Vector3(0.82, 0.46, zPos * 0.88),
-      new THREE.Vector3(3.45, 0.72, zPos)
+      new THREE.Vector3(0.35, 0.62, zPos * 1.1),
+      new THREE.Vector3(1.15, 0.56, zPos),
+      new THREE.Vector3(2.38, 0.64, zPos),
+      new THREE.Vector3(3.62, 0.76, zPos * 0.85)
     ]);
     const reinMesh = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 14, 0.012, 6, false), reinMat);
     g.add(reinMesh);
@@ -287,12 +288,7 @@ function mkSleigh(){
         d.rotation.z = Math.cos(phase) * 0.24 + 0.06;
         d.rotation.x = Math.sin(phase * 0.5) * 0.07;
       });
-      sl.children.forEach(c => {
-        if (c.userData && c.userData.isRein) {
-          c.position.y = Math.sin(time * 5.8 + 1.15) * 0.14;
-          c.rotation.z = Math.cos(time * 5.8 + 1.15) * 0.08;
-        }
-      });
+
     }
     [sl.userData.legs, sl.userData.legs2, sl.userData.legs3].forEach((arr, idx) => {
       if (arr && arr.length === 4) {
