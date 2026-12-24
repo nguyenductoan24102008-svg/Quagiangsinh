@@ -43,18 +43,10 @@ function mkSleigh(){
   sled.add(new THREE.Mesh(bodyGeo,rm));
 
   [-.3,.3].forEach(z=>{
-    const rail=new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-.72,-.08,z),new THREE.Vector3(-.65,.42,z),
-      new THREE.Vector3(-.28,.61,z),new THREE.Vector3(.14,.21,z),
-      new THREE.Vector3(.71,.39,z),new THREE.Vector3(.62,-.08,z)
-    ]);
+    const rail=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
     sled.add(new THREE.Mesh(new THREE.TubeGeometry(rail,32,.014,8,false),gm));
 
-    const runner=new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-.78,-.24,z*.92),new THREE.Vector3(-.2,-.33,z*.92),
-      new THREE.Vector3(.45,-.33,z*.92),new THREE.Vector3(.88,-.16,z*.92),
-      new THREE.Vector3(.76,.06,z*.92)
-    ]);
+    const runner=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
     sled.add(new THREE.Mesh(new THREE.TubeGeometry(runner,28,.02,8,false),gm));
     [-.42,.35].forEach(x=>{
       const st=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.2,8),gm);
@@ -88,7 +80,7 @@ function mkSleigh(){
   const belly=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,.62,16),wm);belly.rotation.z=Math.PI/2;belly.position.set(0,-.06,0);
   const tail=new THREE.Mesh(new THREE.ConeGeometry(.06,.16,12),wm);tail.position.set(-.52,.16,0);tail.rotation.z=.9;
 
-  const neckCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.28,.08,0),new THREE.Vector3(.42,.28,0),new THREE.Vector3(.5,.48,0)]);
+  const neckCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
   const neck=new THREE.Mesh(new THREE.TubeGeometry(neckCurve,12,.12,14,false),bm);
   const head=new THREE.Mesh(new THREE.SphereGeometry(.13,16,16),bm);head.scale.set(1.55,.88,.85);head.position.set(.58,.52,0);
   const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.085,12,12),wm);muzzle.scale.set(1.3,.85,.85);muzzle.position.set(.7,.5,0);
@@ -98,10 +90,10 @@ function mkSleigh(){
   [-.07,.07].forEach(z=>{
     const ear=new THREE.Mesh(new THREE.ConeGeometry(.035,.14,10),bm);ear.position.set(.47,.62,z);ear.rotation.set(z*3.2,0,.5);
     const antMat=new THREE.MeshStandardMaterial({color:0xd6c39c,roughness:.85,metalness:.1});
-    const mainAnt=new THREE.CatmullRomCurve3([new THREE.Vector3(.5,.62,z*.7),new THREE.Vector3(.46,.8,z*1.3),new THREE.Vector3(.56,.96,z*1.8)]);
+    const mainAnt=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
     const ant1=new THREE.Mesh(new THREE.TubeGeometry(mainAnt,12,.014,6,false),antMat);
-    const br1=new THREE.CatmullRomCurve3([new THREE.Vector3(.48,.74,z*1.1),new THREE.Vector3(.58,.82,z*1.4)]);
-    const br2=new THREE.CatmullRomCurve3([new THREE.Vector3(.49,.85,z*1.5),new THREE.Vector3(.42,.95,z*1.7)]);
+    const br1=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
+    const br2=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
     deer.add(ear,ant1,new THREE.Mesh(new THREE.TubeGeometry(br1,6,.01,6,false),antMat),new THREE.Mesh(new THREE.TubeGeometry(br2,6,.009,6,false),antMat));
   });
 
@@ -122,9 +114,7 @@ function mkSleigh(){
   deer.add(torso,chest,rump,belly,tail,neck,head,muzzle,nose,ng,collar,bell,...legs);
 
   [-.14,.14].forEach(z=>{
-    const shaft=new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-.28,.12,z*1.5),new THREE.Vector3(.35,.02,z),new THREE.Vector3(1.25,.22,z*.85)
-    ]);
+    const shaft=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
     g.add(new THREE.Mesh(new THREE.TubeGeometry(shaft,18,.01,6,false),gm));
   });
 
@@ -261,14 +251,9 @@ function mkSleigh(){
     }
   });
 
-  const reinMat = new THREE.MeshBasicMaterial({color:0xffd700});
+  const reinMat = new THREE.MeshStandardMaterial({color: 0x8b4513, roughness: 0.55, metalness: 0.25, emissive: 0x381604, emissiveIntensity: 0.45});
   [-0.14, 0.14].forEach(zPos => {
-    const reinCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.35, 0.52, zPos * 1.1),
-      new THREE.Vector3(1.18, 0.42, zPos - 0.28),
-      new THREE.Vector3(2.48, 0.42, zPos + 0.28),
-      new THREE.Vector3(3.78, 0.45, zPos * 0.85)
-    ]);
+    const reinCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);
     const reinMesh = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 14, 0.0065, 10, false), reinMat);
     g.add(reinMesh);
   });
@@ -314,7 +299,7 @@ function mkSleigh(){
 
 const sleigh=mkSleigh();
 function mkGiftTex(b,p){const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d');cx.fillStyle=b;cx.fillRect(0,0,256,256);for(let i=0;i<4000;i++){cx.fillStyle=Math.random()>.5?'rgba(255,255,255,.04)':'rgba(0,0,0,.06)';cx.fillRect(Math.random()*128,Math.random()*128,2,2)}cx.strokeStyle=p;cx.fillStyle=p;cx.lineWidth=1.5;for(let y=32;y<256;y+=64)for(let x=32;x<256;x+=64){const ox=(y/64)%2===0?0:32;cx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;cx.moveTo(x+ox,y);cx.lineTo(x+ox+Math.cos(a)*10,y+Math.sin(a)*10)}cx.stroke();cx.beginPath();cx.arc(x+ox+32,y+32,2,0,Math.PI*2);cx.fill()}const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t}
-function mkBox(bc,rc,lc,tx,idx){const g=new THREE.Group();g.position.set(tx,3.4,0);g.visible=false;g.scale.setScalar(.28);g.userData={idx,tx,drop:false,land:false,vx:0,vy:0,rx:0,rz:0,bc:0,open:false,op:0,shake:0};const bm=new THREE.MeshStandardMaterial({map:mkGiftTex(bc,'rgba(255,235,180,.16)'),roughness:.85,metalness:.04,bumpMap:furTex,bumpScale:.015}),lmMat=new THREE.MeshStandardMaterial({map:mkGiftTex(lc,'rgba(255,255,255,.18)'),roughness:.8,metalness:.06,bumpMap:furTex,bumpScale:.015}),rm=new THREE.MeshStandardMaterial({color:rc,roughness:.42,metalness:.3,bumpMap:paperTex,bumpScale:.006}),gm=new THREE.MeshStandardMaterial({color:0xf3c64f,metalness:.88,roughness:.22}),inMat=new THREE.MeshStandardMaterial({color:0x1b1326,roughness:.9});const wT=.08,bot=new THREE.Mesh(new THREE.BoxGeometry(1.4,wT,1.4),bm);bot.position.y=-.61;const botIn=new THREE.Mesh(new THREE.BoxGeometry(1.24,.02,1.24),inMat);botIn.position.y=-.56;const wF=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.3,wT),bm);wF.position.z=.66;const wB=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.3,wT),bm);wB.position.z=-.66;const wL=new THREE.Mesh(new THREE.BoxGeometry(wT,1.3,1.24),bm);wL.position.x=-.66;const wR=new THREE.Mesh(new THREE.BoxGeometry(wT,1.3,1.24),bm);wR.position.x=.66;const iF=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.22,.01),inMat);iF.position.set(0,-.02,.615);const iB=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.22,.01),inMat);iB.position.set(0,-.02,-.615);const iL=new THREE.Mesh(new THREE.BoxGeometry(.01,1.22,1.24),inMat);iL.position.set(-.615,-.02,0);const iR=new THREE.Mesh(new THREE.BoxGeometry(.01,1.22,1.24),inMat);iR.position.set(.615,-.02,0);const rF=new THREE.Mesh(new THREE.BoxGeometry(.2,1.305,.016),rm);rF.position.z=.702;const rB=new THREE.Mesh(new THREE.BoxGeometry(.2,1.305,.016),rm);rB.position.z=-.702;const rL=new THREE.Mesh(new THREE.BoxGeometry(.016,1.305,.2),rm);rL.position.x=-.702;const rR=new THREE.Mesh(new THREE.BoxGeometry(.016,1.305,.2),rm);rR.position.x=.702;g.add(bot,botIn,wF,wB,wL,wR,iF,iB,iL,iR,rF,rB,rL,rR);[-.104,.104].forEach(o=>{[-.704,.704].forEach(pos=>{const tz=new THREE.Mesh(new THREE.BoxGeometry(.012,1.308,.014),gm);tz.position.set(o,0,pos);const txm=new THREE.Mesh(new THREE.BoxGeometry(.014,1.308,.012),gm);txm.position.set(pos,0,o);g.add(tz,txm)})});const inL=new THREE.PointLight(0xffd166,0,8);inL.position.y=.4;const card3D=new THREE.Mesh(new THREE.BoxGeometry(.85,1.12,.012),new THREE.MeshStandardMaterial({map:card3DTexs[idx],roughness:.45,metalness:.15}));card3D.position.set(0,-.1,0);card3D.scale.setScalar(.01);g.add(inL,card3D);g.userData.inL=inL;g.userData.card3D=card3D;const lg=new THREE.Group();lg.position.set(0,.72,0);lg.add(new THREE.Mesh(new THREE.BoxGeometry(1.52,.28,1.52),lmMat),new THREE.Mesh(new THREE.BoxGeometry(1.536,.288,.2),rm),new THREE.Mesh(new THREE.BoxGeometry(.2,.288,1.536),rm));[-.105,.105].forEach(o=>{const t1=new THREE.Mesh(new THREE.BoxGeometry(1.54,.29,.014),gm);t1.position.z=o;const t2=new THREE.Mesh(new THREE.BoxGeometry(.014,.29,1.54),gm);t2.position.x=o;lg.add(t1,t2)});const bg=new THREE.TorusGeometry(.19,.036,12,28);[-1,1].forEach(sx=>{[-.35,.35].forEach(rz=>{const loop=new THREE.Mesh(bg,rm);loop.position.set(sx*.16,.21,rz*.14);loop.rotation.set(.25,rz*.5,-sx*.35);loop.scale.set(1.25,.65,.8);lg.add(loop)})});const knot=new THREE.Mesh(new THREE.BoxGeometry(.11,.08,.11),rm);knot.position.set(0,.18,0);[-1,1].forEach(dir=>{const tc=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.16,.05),new THREE.Vector3(dir*.16,.155,.42),new THREE.Vector3(dir*.24,.15,.77),new THREE.Vector3(dir*.26,.02,.79)]);const tail=new THREE.Mesh(new THREE.TubeGeometry(tc,16,.028,6,false),rm);tail.scale.set(1.2,.25,1);lg.add(tail)});lg.add(knot);g.add(lg);g.userData.lid=lg;scene.add(g);return g}
+function mkBox(bc,rc,lc,tx,idx){const g=new THREE.Group();g.position.set(tx,3.4,0);g.visible=false;g.scale.setScalar(.28);g.userData={idx,tx,drop:false,land:false,vx:0,vy:0,rx:0,rz:0,bc:0,open:false,op:0,shake:0};const bm=new THREE.MeshStandardMaterial({map:mkGiftTex(bc,'rgba(255,235,180,.16)'),roughness:.85,metalness:.04,bumpMap:furTex,bumpScale:.015}),lmMat=new THREE.MeshStandardMaterial({map:mkGiftTex(lc,'rgba(255,255,255,.18)'),roughness:.8,metalness:.06,bumpMap:furTex,bumpScale:.015}),rm=new THREE.MeshStandardMaterial({color:rc,roughness:.42,metalness:.3,bumpMap:paperTex,bumpScale:.006}),gm=new THREE.MeshStandardMaterial({color:0xf3c64f,metalness:.88,roughness:.22}),inMat=new THREE.MeshStandardMaterial({color:0x1b1326,roughness:.9});const wT=.08,bot=new THREE.Mesh(new THREE.BoxGeometry(1.4,wT,1.4),bm);bot.position.y=-.61;const botIn=new THREE.Mesh(new THREE.BoxGeometry(1.24,.02,1.24),inMat);botIn.position.y=-.56;const wF=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.3,wT),bm);wF.position.z=.66;const wB=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.3,wT),bm);wB.position.z=-.66;const wL=new THREE.Mesh(new THREE.BoxGeometry(wT,1.3,1.24),bm);wL.position.x=-.66;const wR=new THREE.Mesh(new THREE.BoxGeometry(wT,1.3,1.24),bm);wR.position.x=.66;const iF=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.22,.01),inMat);iF.position.set(0,-.02,.615);const iB=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.22,.01),inMat);iB.position.set(0,-.02,-.615);const iL=new THREE.Mesh(new THREE.BoxGeometry(.01,1.22,1.24),inMat);iL.position.set(-.615,-.02,0);const iR=new THREE.Mesh(new THREE.BoxGeometry(.01,1.22,1.24),inMat);iR.position.set(.615,-.02,0);const rF=new THREE.Mesh(new THREE.BoxGeometry(.2,1.305,.016),rm);rF.position.z=.702;const rB=new THREE.Mesh(new THREE.BoxGeometry(.2,1.305,.016),rm);rB.position.z=-.702;const rL=new THREE.Mesh(new THREE.BoxGeometry(.016,1.305,.2),rm);rL.position.x=-.702;const rR=new THREE.Mesh(new THREE.BoxGeometry(.016,1.305,.2),rm);rR.position.x=.702;g.add(bot,botIn,wF,wB,wL,wR,iF,iB,iL,iR,rF,rB,rL,rR);[-.104,.104].forEach(o=>{[-.704,.704].forEach(pos=>{const tz=new THREE.Mesh(new THREE.BoxGeometry(.012,1.308,.014),gm);tz.position.set(o,0,pos);const txm=new THREE.Mesh(new THREE.BoxGeometry(.014,1.308,.012),gm);txm.position.set(pos,0,o);g.add(tz,txm)})});const inL=new THREE.PointLight(0xffd166,0,8);inL.position.y=.4;const card3D=new THREE.Mesh(new THREE.BoxGeometry(.85,1.12,.012),new THREE.MeshStandardMaterial({map:card3DTexs[idx],roughness:.45,metalness:.15}));card3D.position.set(0,-.1,0);card3D.scale.setScalar(.01);g.add(inL,card3D);g.userData.inL=inL;g.userData.card3D=card3D;const lg=new THREE.Group();lg.position.set(0,.72,0);lg.add(new THREE.Mesh(new THREE.BoxGeometry(1.52,.28,1.52),lmMat),new THREE.Mesh(new THREE.BoxGeometry(1.536,.288,.2),rm),new THREE.Mesh(new THREE.BoxGeometry(.2,.288,1.536),rm));[-.105,.105].forEach(o=>{const t1=new THREE.Mesh(new THREE.BoxGeometry(1.54,.29,.014),gm);t1.position.z=o;const t2=new THREE.Mesh(new THREE.BoxGeometry(.014,.29,1.54),gm);t2.position.x=o;lg.add(t1,t2)});const bg=new THREE.TorusGeometry(.19,.036,12,28);[-1,1].forEach(sx=>{[-.35,.35].forEach(rz=>{const loop=new THREE.Mesh(bg,rm);loop.position.set(sx*.16,.21,rz*.14);loop.rotation.set(.25,rz*.5,-sx*.35);loop.scale.set(1.25,.65,.8);lg.add(loop)})});const knot=new THREE.Mesh(new THREE.BoxGeometry(.11,.08,.11),rm);knot.position.set(0,.18,0);[-1,1].forEach(dir=>{const tc=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35, 0.54, zPos * 1.1), new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos), new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14), new THREE.Vector3(3.75, 0.46, zPos * 0.85)]);const tail=new THREE.Mesh(new THREE.TubeGeometry(tc,16,.028,6,false),rm);tail.scale.set(1.2,.25,1);lg.add(tail)});lg.add(knot);g.add(lg);g.userData.lid=lg;scene.add(g);return g}
 const boxes=[mkBox('#b81d52',0xe5b842,'#d6336c',-2.3,0),mkBox('#137a96',0xe5b842,'#2a9d8f',0,1),mkBox('#52229c',0xd8b4f8,'#7238c9',2.3,2)];
 const pts=[];window.__spPool=window.__spPool||[];window.__spIdx=0;window.__spMat=window.__spMat||{};
 function __getSpMat(hex){return window.__spMat[hex]||(window.__spMat[hex]=new THREE.SpriteMaterial({map:dotTex,color:hex,transparent:true,blending:THREE.AdditiveBlending}));}
