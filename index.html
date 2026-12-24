@@ -242,13 +242,20 @@ function mkSleigh(){
   sled.add(giftBag);
 
   // --- TUẦN LỘC THỨ 2 CÓ KHỚP CHÂN & ĐẦU GỐI ĐỘC LẬP ---
+  deer.position.set(0.95, 0.02, 0);
   const deer2 = deer.clone();
-  deer.position.z = -0.34;
-  deer2.position.z = 0.34;
-  deer2.position.x = deer.position.x - 0.12;
-
+  deer2.position.set(1.75, 0.02, 0);
   const legs2 = deer2.children.slice(-4);
   legs2.forEach(legObj => {
+    if (legObj && legObj.children && legObj.children[1]) {
+      legObj.userData.knee = legObj.children[1];
+    }
+  });
+
+  const deer3 = deer.clone();
+  deer3.position.set(2.55, 0.02, 0);
+  const legs3 = deer3.children.slice(-4);
+  legs3.forEach(legObj => {
     if (legObj && legObj.children && legObj.children[1]) {
       legObj.userData.knee = legObj.children[1];
     }
@@ -259,14 +266,14 @@ function mkSleigh(){
     const reinCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.32, 0.60, zPos * 0.72),
       new THREE.Vector3(0.82, 0.46, zPos * 0.88),
-      new THREE.Vector3(2.05, 0.72, zPos)
+      new THREE.Vector3(2.45, 0.72, zPos)
     ]);
     const reinMesh = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 14, 0.012, 6, false), reinMat);
     g.add(reinMesh);
   });
 
-  const deer3 = deer2.clone(); deer3.position.set(2.35, .02, 0); g.add(sled, deer, deer2, deer3);
-  g.userData={legs,legs2,legs3:[deer3.children[4],deer3.children[5],deer3.children[6],deer3.children[7]],sackGifts:sackPile.children};
+  g.add(sled, deer, deer2, deer3);
+  g.userData={legs,legs2,legs3,sackGifts:sackPile.children};
 
   // --- HÀM CHẠY CHÂN AN TOÀN CHO CẢ 2 TUẦN LỘC ---
   window.__animTwoDeer = function(sl, time) {
