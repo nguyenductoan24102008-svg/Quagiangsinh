@@ -333,53 +333,51 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
 
 
 <button id="xmasMusicBtn" title="Bật/Tắt nhạc" style="position:fixed;bottom:18px;right:18px;z-index:999999;width:42px;height:42px;border-radius:50%;background:rgba(185,28,28,0.85);color:#fff;border:2px solid #fde047;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.4);">🎵</button>
-<audio id="bgMusic" src="nhac.m4a" autoplay loop preload="auto"></audio>
+<audio id="bgMusic" src="nhac.m4a" autoplay loop preload="auto" playsinline></audio>
 <script>
 (function(){
   const btn = document.getElementById('xmasMusicBtn');
   const audio = document.getElementById('bgMusic');
-  const START_SEC = 54; // Mốc giây câu "Cùng bên nhau đón Giáng sinh"
   let userMuted = false;
-  let hasSeeked = false;
 
   function updateBtn() {
     btn.style.opacity = audio.paused ? '0.55' : '1';
   }
 
-  function setStartPos() {
-    if (!hasSeeked && audio.readyState >= 1) {
-      audio.currentTime = START_SEC;
-      hasSeeked = true;
-    }
-  }
-
-  function forcePlay() {
+  function unlockAndPlay() {
     if (userMuted) return;
-    setStartPos();
-    if (audio.paused) {
-      audio.play().then(updateBtn).catch(() => {});
+    audio.muted = false;
+    audio.volume = 1.0;
+    const p = audio.play();
+    if (p !== undefined) {
+      p.then(() => {
+        updateBtn();
+      }).catch(() => {
+        audio.muted = true;
+        audio.play().then(() => {
+          const unmute = () => {
+            if (!userMuted) {
+              audio.muted = false;
+              audio.volume = 1.0;
+              updateBtn();
+            }
+            ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(e =>
+              window.removeEventListener(e, unmute)
+            );
+          };
+          ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(e =>
+            window.addEventListener(e, unmute, { passive: true })
+          );
+        }).catch(() => {});
+      });
     }
   }
-
-  audio.addEventListener('loadedmetadata', () => {
-    setStartPos();
-    forcePlay();
-  });
-
-  audio.addEventListener('canplay', forcePlay);
-
-  // Tự động vòng lại từ đoạn điệp khúc khi hết bài
-  audio.addEventListener('timeupdate', () => {
-    if (audio.duration && audio.currentTime >= audio.duration - 0.5) {
-      audio.currentTime = START_SEC;
-    }
-  });
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (audio.paused) {
+    if (audio.paused || audio.muted) {
       userMuted = false;
-      setStartPos();
+      audio.muted = false;
       audio.play().then(updateBtn);
     } else {
       userMuted = true;
@@ -388,10 +386,10 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
     }
   });
 
-  window.addEventListener('load', forcePlay);
-  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {
-    window.addEventListener(ev, forcePlay, { passive: true });
-  });
+  unlockAndPlay();
+  document.addEventListener('DOMContentLoaded', unlockAndPlay);
+  window.addEventListener('load', unlockAndPlay);
+  audio.addEventListener('canplaythrough', unlockAndPlay);
 })();
 </script>
 </body>
