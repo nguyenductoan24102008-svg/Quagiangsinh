@@ -346,7 +346,7 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
 
   function unlockAndPlay() {
     if (userMuted) return;
-    audio.muted = false;
+    audio.muted = false; audio.play();
     audio.volume = 1.0;
     const p = audio.play();
     if (p !== undefined) {
@@ -357,7 +357,7 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
         audio.play().then(() => {
           const unmute = () => {
             if (!userMuted) {
-              audio.muted = false;
+              audio.muted = false; audio.play();
               audio.volume = 1.0;
               updateBtn();
             }
@@ -377,7 +377,7 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
     e.stopPropagation();
     if (audio.paused || audio.muted) {
       userMuted = false;
-      audio.muted = false;
+      audio.muted = false; audio.play();
       audio.play().then(updateBtn);
     } else {
       userMuted = true;
