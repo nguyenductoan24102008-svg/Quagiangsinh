@@ -261,7 +261,10 @@ function mkSleigh(){
     }
   });
 
-  const reinMat = new THREE.MeshStandardMaterial({color: 0xe6c27a, roughness: 0.4, metalness: 0.5, emissive: 0x5c4212, emissiveIntensity: 0.35});
+  const reinMat = new THREE.LineBasicMaterial({color: 0xf3d08a, transparent: true, opacity: 0.85});
+const reins = [];
+[{idx:0,z:-0.28},{idx:1,z:0.28},{idx:2,z:0}].forEach(cfg=>{[-0.1,0.1].forEach(off=>{const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const line=new THREE.Line(geo,reinMat);g.add(line);reins.push({line,idx:cfg.idx,z:cfg.z,off})})});
+g.userData.updateReins=()=>{reins.forEach(r=>{const d=g.userData.deers[r.idx];if(!d)return;const p0=new THREE.Vector3(0.35,0.52,r.off*1.2);const p2=new THREE.Vector3(d.position.x+0.12,d.position.y+0.38,r.z+r.off);const p1=new THREE.Vector3((p0.x+p2.x)*0.5,Math.min(p0.y,p2.y)-0.16,(p0.z+p2.z)*0.5);r.line.geometry.setFromPoints(new THREE.QuadraticBezierCurve3(p0,p1,p2).getPoints(14))})};
 [{x:1.15,z:-0.28,y:0.44},{x:2.45,z:0.28,y:0.44},{x:3.75,z:0,y:0.46}].forEach(d=>{[-0.1,0.1].forEach(off=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35,0.52,off*1.2),new THREE.Vector3((0.35+d.x)*0.5,0.28,d.z*0.5+off),new THREE.Vector3(d.x,d.y,d.z+off)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(c,12,0.0055,6,false),reinMat))})});
 
   g.add(sled, deer, deer2, deer3);
