@@ -259,19 +259,19 @@ function mkSleigh(){
     const reinCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.32, 0.60, zPos * 0.72),
       new THREE.Vector3(0.82, 0.46, zPos * 0.88),
-      new THREE.Vector3(1.35, 0.72, zPos)
+      new THREE.Vector3(2.05, 0.72, zPos)
     ]);
     const reinMesh = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 14, 0.012, 6, false), reinMat);
     g.add(reinMesh);
   });
 
-  g.add(sled, deer, deer2);
-  g.userData={legs,legs2,sackGifts:sackPile.children};
+  const deer3 = deer2.clone(); deer3.position.set(2.35, .02, 0); g.add(sled, deer, deer2, deer3);
+  g.userData={legs,legs2,legs3:[deer3.children[4],deer3.children[5],deer3.children[6],deer3.children[7]],sackGifts:sackPile.children};
 
   // --- HÀM CHẠY CHÂN AN TOÀN CHO CẢ 2 TUẦN LỘC ---
   window.__animTwoDeer = function(sl, time) {
     if (!sl || !sl.userData) return;
-    [sl.userData.legs, sl.userData.legs2].forEach((arr, idx) => {
+    [sl.userData.legs, sl.userData.legs2, sl.userData.legs3].forEach((arr, idx) => {
       if (arr && arr.length === 4) {
         const ph = idx * 0.75;
         const s1 = Math.sin(time * 15 + ph);
