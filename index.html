@@ -261,17 +261,8 @@ function mkSleigh(){
     }
   });
 
-  const reinMat = new THREE.MeshBasicMaterial({color:0xffd700});
-  [-0.14, 0.14].forEach(zPos => {
-    const reinCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.35, 0.52, zPos * 1.1),
-      new THREE.Vector3(0.75, 0.34, zPos - 0.14), new THREE.Vector3(1.15, 0.44, zPos - 0.28), new THREE.Vector3(1.80, 0.30, zPos),
-      new THREE.Vector3(2.45, 0.44, zPos + 0.28), new THREE.Vector3(3.10, 0.32, zPos + 0.14),
-      new THREE.Vector3(3.78, 0.45, zPos * 0.85)
-    ]);
-    const reinMesh = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 14, 0.0065, 10, false), reinMat);
-    g.add(reinMesh);
-  });
+  const reinMat = new THREE.MeshStandardMaterial({color: 0xe6c27a, roughness: 0.4, metalness: 0.5, emissive: 0x5c4212, emissiveIntensity: 0.35});
+[{x:1.15,z:-0.28,y:0.44},{x:2.45,z:0.28,y:0.44},{x:3.75,z:0,y:0.46}].forEach(d=>{[-0.1,0.1].forEach(off=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(0.35,0.52,off*1.2),new THREE.Vector3((0.35+d.x)*0.5,0.28,d.z*0.5+off),new THREE.Vector3(d.x,d.y,d.z+off)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(c,12,0.0055,6,false),reinMat))})});
 
   g.add(sled, deer, deer2, deer3);
   g.userData={legs,legs2,legs3,deers:[deer,deer2,deer3],sackGifts:sackPile.children};
