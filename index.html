@@ -425,7 +425,7 @@ function showM(i){const d=GIFTS[i],cardEl=document.querySelector('.card'),btnEl=
 function closeModal(){document.getElementById('modal').classList.remove('show');document.getElementById('cv').pause();if(act>=0){boxes[act].userData.open=false;boxes[act].userData.shake=0;act=-1}}
 let baseZ=17.5;const lookAtPos=new THREE.Vector3(-5.5,3,0);function adj(){const a=innerWidth/innerHeight;baseZ=a<1?17.5:9.5;cam.aspect=a;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)}addEventListener('resize',adj);adj();cam.position.set(-6,3.4,11);
 ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnimationFrame(anim);const t=clk.getElapsedTime(),pa=stars.geometry.attributes.position.array;for(let i=1;i<pa.length;i+=3){pa[i]-=.015;if(pa[i]<-15)pa[i]=15}stars.geometry.attributes.position.needsUpdate=true;stars.material.opacity=.65+Math.sin(t*2.5)*.25;aurora.position.x=Math.sin(t*.35)*1.8;aurora.material.opacity=.55+Math.sin(t*.8)*.2;const sna=snowFlakes.geometry.attributes.position.array;for(let i=0;i<sna.length;i+=3){sna[i]+=Math.sin(t+i)*.006;sna[i+1]-=.022;if(sna[i+1]<-12)sna[i+1]=12}snowFlakes.geometry.attributes.position.needsUpdate=true;if(Math.random()<.05&&pts.length<140){burst({x:-10+Math.random()*14,y:7+Math.random()*4,z:-10},0xffffff,1,.08);const last=pts[pts.length-1];if(last){last.scale.set(.26,.26,1);last.userData.vx=.28;last.userData.vy=-.16;last.userData.vz=.06;last.userData.bs=.26;}}if(t<=4.2){sleigh.position.x=-7.5+t/4.2*15.5;sleigh.scale.setScalar(innerWidth<innerHeight?0.62:0.95);if(!sleigh.userData.glow){const gl=new THREE.PointLight(0xffd27d,1.4,9);gl.position.set(0.2,1.1,0);sleigh.add(gl);sleigh.userData.glow=gl;}const arc=Math.sin(t/7.5*Math.PI);sleigh.position.y=2.5+arc*1.15+Math.sin(t*5.8)*.20;sleigh.position.z=Math.sin(t/7.5*Math.PI)*0.8;sleigh.rotation.z=Math.cos(t/7.5*Math.PI)*0.26+Math.cos(t*5.8)*.08;sleigh.rotation.x=Math.sin(t/7.5*Math.PI)*-0.14;if(window.__animTwoDeer)window.__animTwoDeer(sleigh,t);const l=null;if(l&&l.length>=4){const s1=Math.sin(t*15),s2=Math.sin(t*15+2.6);l[0].rotation.z=s1*.75;l[0].userData.knee.rotation.z=-Math.max(0,-s1)*1.1;l[1].rotation.z=s2*.75;l[1].userData.knee.rotation.z=-Math.max(0,-s2)*1.1;l[2].rotation.z=-s1*.75;l[2].userData.knee.rotation.z=-Math.max(0,s1)*1.1;l[3].rotation.z=-s2*.75;l[3].userData.knee.rotation.z=-Math.max(0,s2)*1.1}if(Math.random()<.35){const tp=sleigh.position.clone();tp.x-=1.1;burst(tp,0xffe66d,2,.025)}if(typeof window.__dropStart==="undefined" && sleigh.position.x > -2.5){
-  window.__dropStart = performance.now();
+  window.__dropStart = performance.now() + 1100;
 }
 }else sleigh.visible=false;
 let lc=0;
@@ -452,7 +452,7 @@ boxes.forEach((b,i)=>{
   const sc = Math.min(1, b.scale.x + 0.03);
   b.scale.setScalar(sc);
   const startY = 3.5;
-  const targetY = i < 3 ? -0.35 : -1.95;
+  const targetY = i < 3 ? 0.25 : -2.15;
   b.position.x = b.userData.tx;
   b.position.y = startY + (targetY - startY) * eased;
   b.rotation.z = Math.sin(progress * Math.PI * 2) * (1 - progress) * 0.18;
