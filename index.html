@@ -452,7 +452,6 @@ boxes.forEach((b,i)=>{
   const sc = Math.min(1, b.scale.x + 0.03);
   b.scale.setScalar(sc);
   const startY = 3.5;
-  const targetY = -1.15;
   const targetY = i < 3 ? -0.35 : -1.95;
   b.position.x = b.userData.tx;
   b.position.y = startY + (targetY - startY) * eased;
