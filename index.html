@@ -242,9 +242,9 @@ function mkSleigh(){
   sled.add(giftBag);
 
   // --- TUẦN LỘC THỨ 2 CÓ KHỚP CHÂN & ĐẦU GỐI ĐỘC LẬP ---
-  deer.position.set(0.95, 0.02, 0);
+  deer.position.set(1.05, 0.02, 0);
   const deer2 = deer.clone();
-  deer2.position.set(1.75, 0.02, 0);
+  deer2.position.set(2.30, 0.02, 0);
   const legs2 = deer2.children.slice(-4);
   legs2.forEach(legObj => {
     if (legObj && legObj.children && legObj.children[1]) {
@@ -253,7 +253,7 @@ function mkSleigh(){
   });
 
   const deer3 = deer.clone();
-  deer3.position.set(2.55, 0.02, 0);
+  deer3.position.set(3.55, 0.02, 0);
   const legs3 = deer3.children.slice(-4);
   legs3.forEach(legObj => {
     if (legObj && legObj.children && legObj.children[1]) {
@@ -266,7 +266,7 @@ function mkSleigh(){
     const reinCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.32, 0.60, zPos * 0.72),
       new THREE.Vector3(0.82, 0.46, zPos * 0.88),
-      new THREE.Vector3(2.45, 0.72, zPos)
+      new THREE.Vector3(3.45, 0.72, zPos)
     ]);
     const reinMesh = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 14, 0.012, 6, false), reinMat);
     g.add(reinMesh);
