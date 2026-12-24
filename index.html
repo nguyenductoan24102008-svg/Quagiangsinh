@@ -453,9 +453,9 @@ boxes.forEach((b,i)=>{
   b.scale.setScalar(sc);
   const startY = 3.5;
   const targetY = -1.15;
-  const xs = [-2.5, -1.25, 0, 1.25, 2.5];
-  b.position.x = xs[i] !== undefined ? xs[i] : b.userData.tx;
-  b.position.y = startY + (-1.35 - startY) * eased;
+  const targetY = i < 3 ? -0.35 : -1.95;
+  b.position.x = b.userData.tx;
+  b.position.y = startY + (targetY - startY) * eased;
   b.rotation.z = Math.sin(progress * Math.PI * 2) * (1 - progress) * 0.18;
   b.rotation.y = (1 - progress) * 0.6;
   if(progress >= 1){
