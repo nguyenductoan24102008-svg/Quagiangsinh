@@ -341,43 +341,37 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
   let userMuted = false;
 
   function updateBtn() {
-    btn.style.opacity = audio.paused ? '0.55' : '1';
+    btn.style.opacity = audio.paused || audio.muted ? '0.55' : '1';
   }
 
-  function unlockAndPlay() {
+  function tryPlay() {
     if (userMuted) return;
-    audio.muted = false; audio.play();
+    audio.muted = false;
     audio.volume = 1.0;
     const p = audio.play();
     if (p !== undefined) {
       p.then(() => {
         updateBtn();
+        ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(e =>
+          document.removeEventListener(e, tryPlay, true)
+        );
       }).catch(() => {
-        audio.muted = true;
-        audio.play().then(() => {
-          const unmute = () => {
-            if (!userMuted) {
-              audio.muted = false; audio.play();
-              audio.volume = 1.0;
-              updateBtn();
-            }
-            ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(e =>
-              window.removeEventListener(e, unmute)
-            );
-          };
-          ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(e =>
-            window.addEventListener(e, unmute, { passive: true })
-          );
-        }).catch(() => {});
+        updateBtn();
       });
     }
   }
+
+  tryPlay();
+  ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(e =>
+    document.addEventListener(e, tryPlay, { capture: true, passive: true })
+  );
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (audio.paused || audio.muted) {
       userMuted = false;
-      audio.muted = false; audio.play();
+      audio.muted = false;
+      audio.volume = 1.0;
       audio.play().then(updateBtn);
     } else {
       userMuted = true;
@@ -385,11 +379,6 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
       updateBtn();
     }
   });
-
-  unlockAndPlay();
-  document.addEventListener('DOMContentLoaded', unlockAndPlay);
-  window.addEventListener('load', unlockAndPlay);
-  audio.addEventListener('canplaythrough', unlockAndPlay);
 })();
 </script>
 </body>
