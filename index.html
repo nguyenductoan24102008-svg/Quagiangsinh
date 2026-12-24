@@ -361,6 +361,29 @@ if (typeof card3DTexs !== "undefined") {
 function mkBox(bc,rc,lc,tx,idx){const g=new THREE.Group();g.position.set(tx,3.4,0);g.visible=false;g.scale.setScalar(.28);g.userData={idx,tx,drop:false,land:false,vx:0,vy:0,rx:0,rz:0,bc:0,open:false,op:0,shake:0};const bm=new THREE.MeshStandardMaterial({map:mkGiftTex(bc,'rgba(255,235,180,.16)'),roughness:.85,metalness:.04,bumpMap:furTex,bumpScale:.015}),lmMat=new THREE.MeshStandardMaterial({map:mkGiftTex(lc,'rgba(255,255,255,.18)'),roughness:.8,metalness:.06,bumpMap:furTex,bumpScale:.015}),rm=new THREE.MeshStandardMaterial({color:rc,roughness:.42,metalness:.3,bumpMap:paperTex,bumpScale:.006}),gm=new THREE.MeshStandardMaterial({color:0xf3c64f,metalness:.88,roughness:.22}),inMat=new THREE.MeshStandardMaterial({color:0x1b1326,roughness:.9});const wT=.08,bot=new THREE.Mesh(new THREE.BoxGeometry(1.4,wT,1.4),bm);bot.position.y=-.61;const botIn=new THREE.Mesh(new THREE.BoxGeometry(1.24,.02,1.24),inMat);botIn.position.y=-.56;const wF=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.3,wT),bm);wF.position.z=.66;const wB=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.3,wT),bm);wB.position.z=-.66;const wL=new THREE.Mesh(new THREE.BoxGeometry(wT,1.3,1.24),bm);wL.position.x=-.66;const wR=new THREE.Mesh(new THREE.BoxGeometry(wT,1.3,1.24),bm);wR.position.x=.66;const iF=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.22,.01),inMat);iF.position.set(0,-.02,.615);const iB=new THREE.Mesh(new THREE.BoxGeometry(1.24,1.22,.01),inMat);iB.position.set(0,-.02,-.615);const iL=new THREE.Mesh(new THREE.BoxGeometry(.01,1.22,1.24),inMat);iL.position.set(-.615,-.02,0);const iR=new THREE.Mesh(new THREE.BoxGeometry(.01,1.22,1.24),inMat);iR.position.set(.615,-.02,0);const rF=new THREE.Mesh(new THREE.BoxGeometry(.2,1.305,.016),rm);rF.position.z=.702;const rB=new THREE.Mesh(new THREE.BoxGeometry(.2,1.305,.016),rm);rB.position.z=-.702;const rL=new THREE.Mesh(new THREE.BoxGeometry(.016,1.305,.2),rm);rL.position.x=-.702;const rR=new THREE.Mesh(new THREE.BoxGeometry(.016,1.305,.2),rm);rR.position.x=.702;g.add(bot,botIn,wF,wB,wL,wR,iF,iB,iL,iR,rF,rB,rL,rR);[-.104,.104].forEach(o=>{[-.704,.704].forEach(pos=>{const tz=new THREE.Mesh(new THREE.BoxGeometry(.012,1.308,.014),gm);tz.position.set(o,0,pos);const txm=new THREE.Mesh(new THREE.BoxGeometry(.014,1.308,.012),gm);txm.position.set(pos,0,o);g.add(tz,txm)})});const inL=new THREE.PointLight(0xffd166,0,8);inL.position.y=.4;const card3D=new THREE.Mesh(new THREE.BoxGeometry(.85,1.12,.012),new THREE.MeshStandardMaterial({map:card3DTexs[idx % card3DTexs.length],roughness:.45,metalness:.15}));card3D.position.set(0,-.1,0);card3D.scale.setScalar(.01);g.add(inL,card3D);g.userData.inL=inL;g.userData.card3D=card3D;const lg=new THREE.Group();lg.position.set(0,.72,0);lg.add(new THREE.Mesh(new THREE.BoxGeometry(1.52,.28,1.52),lmMat),new THREE.Mesh(new THREE.BoxGeometry(1.536,.288,.2),rm),new THREE.Mesh(new THREE.BoxGeometry(.2,.288,1.536),rm));[-.105,.105].forEach(o=>{const t1=new THREE.Mesh(new THREE.BoxGeometry(1.54,.29,.014),gm);t1.position.z=o;const t2=new THREE.Mesh(new THREE.BoxGeometry(.014,.29,1.54),gm);t2.position.x=o;lg.add(t1,t2)});const bg=new THREE.TorusGeometry(.19,.036,12,28);[-1,1].forEach(sx=>{[-.35,.35].forEach(rz=>{const loop=new THREE.Mesh(bg,rm);loop.position.set(sx*.16,.21,rz*.14);loop.rotation.set(.25,rz*.5,-sx*.35);loop.scale.set(1.25,.65,.8);lg.add(loop)})});const knot=new THREE.Mesh(new THREE.BoxGeometry(.11,.08,.11),rm);knot.position.set(0,.18,0);[-1,1].forEach(dir=>{const tc=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.16,.05),new THREE.Vector3(dir*.16,.155,.42),new THREE.Vector3(dir*.24,.15,.77),new THREE.Vector3(dir*.26,.02,.79)]);const tail=new THREE.Mesh(new THREE.TubeGeometry(tc,16,.028,6,false),rm);tail.scale.set(1.2,.25,1);lg.add(tail)});lg.add(knot);g.add(lg);g.userData.lid=lg;scene.add(g);return g}
 const boxes=[mkBox('#b81d52',0xe5b842,'#d6336c',-2.1,0),mkBox('#137a96',0xe5b842,'#2a9df8',0,1),mkBox('#52229c',0xd8b4f8,'#7238c9',2.1,2),mkBox('#15803d',0xfde047,'#22c55e',-1.25,3),mkBox('#b45309',0xfef08a,'#f59e0b',1.25,4)];
 
+function mkMerryCard(c1, c2) {
+  const cv = document.createElement("canvas");
+  cv.width = 512; cv.height = 680;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 512, 680);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 680);
+  ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 14;
+  ctx.strokeRect(24, 24, 464, 632);
+  ctx.fillStyle = "#fff8dc"; ctx.textAlign = "center";
+  ctx.font = "bold 56px Georgia, serif";
+  ctx.fillText("Merry", 256, 310);
+  ctx.fillText("Christmas", 256, 385);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+boxes[3].userData.card3D.material.map = mkMerryCard("#b81d52", "#6b0f2f");
+boxes[3].userData.card3D.material.needsUpdate = true;
+boxes[4].userData.card3D.material.map = mkMerryCard("#15803d", "#0b4620");
+boxes[4].userData.card3D.material.needsUpdate = true;
+
+
 
 
 const pts=[];window.__spPool=window.__spPool||[];window.__spIdx=0;window.__spMat=window.__spMat||{};
