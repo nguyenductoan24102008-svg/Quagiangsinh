@@ -333,106 +333,38 @@ ren.compile(scene,cam);const clk=new THREE.Clock();(function anim(){requestAnima
 
 
 <button id="xmasMusicBtn" title="Bật/Tắt nhạc" style="position:fixed;bottom:18px;right:18px;z-index:999999;width:42px;height:42px;border-radius:50%;background:rgba(185,28,28,0.85);color:#fff;border:2px solid #fde047;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.4);">🎵</button>
+<audio id="bgMusic" src="nhac.mp3" loop preload="auto"></audio>
 <script>
 (function(){
-  let ctx = null, isPlaying = false, timer = null, userMuted = false;
-  const btn = document.getElementById("xmasMusicBtn");
-  
-  const song = [
-    [659.25, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.5],
-    [659.25, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.5],
-    [659.25, 261.63, 0.25], [783.99, 0, 0.25], [523.25, 196.00, 0.38], [587.33, 0, 0.12], [659.25, 261.63, 1.0],
-    [698.46, 349.23, 0.25], [698.46, 0, 0.25], [698.46, 261.63, 0.38], [698.46, 0, 0.12],
-    [698.46, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.25], [659.25, 0, 0.25],
-    [659.25, 293.66, 0.25], [587.33, 0, 0.25], [587.33, 220.00, 0.25], [659.25, 0, 0.25], [587.33, 196.00, 0.5], [783.99, 246.94, 0.5],
-    [659.25, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.5],
-    [659.25, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.5],
-    [659.25, 261.63, 0.25], [783.99, 0, 0.25], [523.25, 196.00, 0.38], [587.33, 0, 0.12], [659.25, 261.63, 1.0],
-    [698.46, 349.23, 0.25], [698.46, 0, 0.25], [698.46, 261.63, 0.38], [698.46, 0, 0.12],
-    [698.46, 261.63, 0.25], [659.25, 0, 0.25], [659.25, 329.63, 0.25], [659.25, 0, 0.25],
-    [783.99, 196.00, 0.25], [783.99, 0, 0.25], [698.46, 246.94, 0.25], [587.33, 0, 0.25], [523.25, 261.63, 1.1],
-    [392.00, 196.00, 0.3],
-    [523.25, 261.63, 0.3], [523.25, 0, 0.15], [587.33, 0, 0.15], [523.25, 0, 0.15], [493.88, 0, 0.15],
-    [440.00, 220.00, 0.3], [440.00, 0, 0.3], [440.00, 174.61, 0.3],
-    [587.33, 293.66, 0.3], [587.33, 0, 0.15], [659.25, 0, 0.15], [587.33, 0, 0.15], [523.25, 0, 0.15],
-    [493.88, 196.00, 0.3], [392.00, 0, 0.3], [392.00, 246.94, 0.3],
-    [659.25, 329.63, 0.3], [659.25, 0, 0.15], [698.46, 0, 0.15], [659.25, 0, 0.15], [587.33, 0, 0.15],
-    [523.25, 261.63, 0.3], [440.00, 0, 0.3], [392.00, 196.00, 0.15], [392.00, 0, 0.15],
-    [440.00, 174.61, 0.3], [587.33, 196.00, 0.3], [493.88, 246.94, 0.3], [523.25, 261.63, 1.1]
-  ];
+  const btn = document.getElementById('xmasMusicBtn');
+  const audio = document.getElementById('bgMusic');
+  let userMuted = false;
 
-  function playNote(freq, startTime, dur, isBass) {
-    if (!freq) return;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = isBass ? "triangle" : "sine";
-    osc.frequency.setValueAtTime(freq, startTime);
-    const vol = isBass ? 0.14 : 0.28;
-    const release = isBass ? dur * 1.4 : dur * 1.8;
-    gain.gain.setValueAtTime(0.001, startTime);
-    gain.gain.linearRampToValueAtTime(vol, startTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, startTime + release);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(startTime);
-    osc.stop(startTime + release + 0.05);
+  function updateBtn() {
+    btn.style.opacity = audio.paused ? '0.55' : '1';
   }
 
-  function loopMelody() {
-    if (!isPlaying) return;
-    let t = ctx.currentTime + 0.05;
-    song.forEach(([melody, bass, dur]) => {
-      playNote(melody, t, dur, false);
-      if (bass) playNote(bass, t, dur * 1.5, true);
-      t += dur;
-    });
-    timer = setTimeout(loopMelody, (t - ctx.currentTime) * 1000 + 500);
+  function tryPlay() {
+    if (userMuted || !audio.paused) return;
+    audio.play().then(updateBtn).catch(() => {});
   }
 
-  function tryAutoStart() {
-    if (userMuted) return;
-    if (!ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      ctx = new AudioCtx();
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      userMuted = false;
+      audio.play().then(updateBtn);
+    } else {
+      userMuted = true;
+      audio.pause();
+      updateBtn();
     }
-    if (ctx.state === "suspended") {
-      ctx.resume().then(() => {
-        if (!isPlaying && !userMuted) {
-          isPlaying = true;
-          btn.innerText = "🎵";
-          loopMelody();
-        }
-      }).catch(() => {});
-    } else if (!isPlaying) {
-      isPlaying = true;
-      btn.innerText = "🎵";
-      loopMelody();
-    }
-  }
-
-  // Tự động thử phát ngay khi tải trang
-  window.addEventListener("load", tryAutoStart);
-  tryAutoStart();
-
-  // Mở khóa ngay khi người dùng chạm hoặc vuốt bất kỳ đâu trên màn hình
-  ["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
-    document.addEventListener(ev, tryAutoStart, {passive: true});
   });
 
-  btn.addEventListener("click", function(e) {
-    e.stopPropagation();
-    if (isPlaying) {
-      userMuted = true;
-      isPlaying = false;
-      clearTimeout(timer);
-      btn.innerText = "🔇";
-    } else {
-      userMuted = false;
-      tryAutoStart();
-    }
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {
+    window.addEventListener(ev, tryPlay, { passive: true });
   });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
