@@ -429,7 +429,7 @@ if(sleigh.position.x>-3.5 && window.__dropIdx<boxes.length && performance.now()-
   const b=boxes[window.__dropIdx];
   if(b && !b.userData.drop){
     window.__lastDrop=performance.now();
-    b.userData.drop=b.visible=true;b.scale.setScalar(0.05);
+    b.userData.drop=b.visible=true;b.scale.setScalar(0.08);
     b.userData.vy=.025;
     b.userData.vx=.018;
     b.userData.rx=(Math.random()-.5)*.08;
